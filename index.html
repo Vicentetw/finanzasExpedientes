@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Expedientes — Realtime (Modificado Final)</title>
+
+  <!-- XLSX -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Link CSS externo -->
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+
+  <div id="loginCard" class="card">
+    <h2>Ingresar</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input id="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button class="btn" id="loginBtn">Ingresar</button>
+      <span id="userInfo" class="muted">No has iniciado sesión.</span>
+    </div>
+    <div id="loginError" style="color:#b91c1c; margin-top:8px;"></div>
+  </div>
+
+
+
+
+
+
+
+  <div id="mainApp" class="card hidden">
+    <button class="btn hidden" id="logoutBtn" style="background:#666">Cerrar sesión</button>
+    <div class="top-controls">
+      <div>
+        <strong>Gestión de Expedientes</strong>
+        — <span id="roleLabel" class="small"></span>
+        <span class="counts" id="countTotal">Total: 0</span>
+        <span class="counts" id="countFiltered">Filtrados: 0</span>
+        <span class="counts" id="lastUpdate">Última actualización: -</span>
+      </div>
+
+      <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+        <input id="searchInput" class="inline-input" placeholder="Buscar (texto libre)..." />
+        <select id="filterSelect" class="inline-input">
+          <option value="all">Todos</option>
+          <option value="tildados">Solo tildados</option>
+          <option value="no_tildados">Solo no tildados</option>
+        </select>
+        <select id="filterColumn" class="inline-input">
+          <option value="todos">Buscar en todos</option>
+          <option value="Año">Año</option>
+          <option value="numero">Número</option>
+          <option value="Caratula">Carátula</option>
+          <option value="Juzgado">Juzgado</option>
+        </select>
+        <button class="btn" id="exportBtn">📤 Exportar Excel</button>
+      </div>
+    </div>
+
+    <!-- SOLO ADMIN -->
+    <div id="adminPanel" class="hidden" style="margin-bottom:10px;">
+      <label class="btn" for="fileInput" style="cursor:pointer;">📁 Importar Excel (admin)</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls" style="display:none;">
+      <button class="btn danger" id="clearBtn">🗑 Limpiar Base</button>
+      <span id="excelStatus" class="muted" style="margin-left:8px;"></span>
+
+      <hr style="margin:12px 0;">
+      <h4>Administrar Responsables</h4>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+        <input id="newResponsable" placeholder="Nuevo responsable" class="inline-input" />
+        <button class="btn small" id="addRespBtn">Agregar</button>
+      </div>
+      <div id="responsablesLista"></div>
+    </div>
+
+    <table id="tabla">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="pager">
+      <button class="btn" id="prevPage">« Prev</button>
+      <div id="pageInfo" class="small">Página 1 de 1</div>
+      <button class="btn" id="nextPage">Next »</button>
+      <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+        <label class="small">Filas por página</label>
+        <select id="rowsPerPage" class="inline-input">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS externo -->
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>

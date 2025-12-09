@@ -1,0 +1,177 @@
+/* ===========================
+   RESET & BASE
+=========================== */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 1300px;
+    margin: auto;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* ===========================
+   INPUTS & CONTROLES
+=========================== */
+
+input[type="text"],
+input[type="password"],
+.inline-input,
+select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.muted {
+    color: #666;
+}
+
+.small {
+    font-size: 13px;
+    color: #f3f1f1;
+}
+
+.counts {
+    margin-left: 12px;
+    font-size: 13px;
+    color: #333;
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+
+.btn {
+    background: #0ea5a2;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn.danger {
+    background: #d9534f;
+}
+
+.btn.small {
+    padding: 6px 10px;
+    font-size: 13px;
+    width: 100%;
+    max-width: 110px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ===========================
+   TABLA (PC)
+=========================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+    text-align: left;
+}
+
+th {
+    background: #f1f1f1;
+    font-weight: bold;
+}
+
+/* ===========================
+   COLORES POR RESPONSABLE
+=========================== */
+
+tr.highlight td {
+    background: #fff59d !important;
+}
+
+tr.resp-María_Laura td { background: rgba(255,150,180,0.15); }
+tr.resp-Paula td { background: rgba(160,220,255,0.15); }
+tr.resp-Otro td { background: rgba(180,255,200,0.15); }
+
+/* duplicados */
+tr.duplicate td {
+    background: rgba(255,0,0,0.08);
+    border-left: 4px solid rgba(255,0,0,0.30);
+}
+
+/* ===========================
+   COLUMNA DE ACCIONES
+=========================== */
+
+td.actions {
+    width: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+}
+
+/* ===========================
+   PAGINACIÓN
+=========================== */
+
+.pager {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+}
+
+/* ===========================
+   RESPONSIVE: SCROLL HORIZONTAL
+=========================== */
+
+@media (max-width: 900px) {
+    .card {
+        padding: 14px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 8px;
+    }
+
+    td.actions {
+        width: 100px;
+    }
+}
